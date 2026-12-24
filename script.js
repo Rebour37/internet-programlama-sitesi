@@ -1,21 +1,4 @@
-// Tema seçimini yerel olarak sakla; GitHub projelerini herkese açık API'den getir.
-const root = document.documentElement;
-const toggle = document.getElementById("theme-toggle");
-let theme = "dark";
-try { theme = localStorage.getItem("rebour-theme") === "light" ? "light" : "dark"; } catch {}
-function applyTheme() {
-  root.dataset.theme = theme;
-  if (toggle) {
-    toggle.textContent = theme === "dark" ? "☀" : "☾";
-    toggle.setAttribute("aria-label", theme === "dark" ? "Açık temaya geç" : "Koyu temaya geç");
-  }
-}
-applyTheme();
-toggle?.addEventListener("click", () => {
-  theme = theme === "dark" ? "light" : "dark";
-  applyTheme();
-  try { localStorage.setItem("rebour-theme", theme); } catch {}
-});
+// GitHub projelerini herkese açık API üzerinden listele.
 const container = document.getElementById("repositories");
 const projectNames = {
   "internet-programlama-sitesi": "İnternet Programlama Sitesi",
