@@ -1,52 +1,55 @@
-const menu = document.querySelector('#menu');
-const toggle = document.querySelector('.menu-toggle');
-function setMenu(open) {
-  menu.classList.toggle('open', open);
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
-}
-toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-document.querySelector('#year').textContent = new Date().getFullYear();
-
-// Herkese açık GitHub API: anahtar veya sunucu gerekmez.
-const username = 'Rebour37';
-const container = document.querySelector('#repositories');
-function element(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined) el.textContent = text;
-  return el;
-}
-function fallback(message) {
-  const card = element('div', 'repo-card');
-  card.append(element('p', '', message));
-  const link = element('a', 'text-link', 'GitHub depolarına git ↗');
-  link.href = `https://github.com/${username}?tab=repositories`;
-  link.target = '_blank'; link.rel = 'noopener noreferrer';
-  card.append(link); container.replaceChildren(card);
-}
-async function loadRepos() {
-  try {
-    const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&direction=desc&per_page=100`);
-    if (!response.ok) throw new Error('GitHub API error');
-    const repos = (await response.json()).filter(r => !r.fork && !r.archived).slice(0, 6);
-    if (!repos.length) return fallback('Şu anda listelenecek herkese açık proje bulunamadı.');
-    container.replaceChildren();
-    repos.forEach(repo => {
-      const card = element('a', 'repo-card');
-      card.href = `https://github.com/${username}/${encodeURIComponent(repo.name)}`;
-      card.target = '_blank'; card.rel = 'noopener noreferrer';
-      const name = element('div', 'repo-name');
-      name.append(element('span', '', repo.name), element('span', '', '↗'));
-      const description = element('p', '', repo.description || 'Projenin kaynak kodlarını GitHub üzerinde inceleyebilirsin.');
-      const meta = element('div', 'repo-meta');
-      meta.append(element('span', '', repo.language || 'Proje'), element('span', '', `★ ${repo.stargazers_count}`));
-      card.append(name, description, meta); container.append(card);
-    });
-  } catch (error) {
-    fallback('Projeler şu anda otomatik yüklenemedi. Tüm depoları GitHub profilimden inceleyebilirsin.');
+// Tema seçimini yerel olarak sakla; GitHub projelerini herkese açık API'den getir.
+const root = document.documentElement;
+const toggle = document.getElementById("theme-toggle");
+let theme = "dark";
+try { theme = localStorage.getItem("rebour-theme") === "light" ? "light" : "dark"; } catch {}
+function applyTheme() {
+  root.dataset.theme = theme;
+  if (toggle) {
+    toggle.textContent = theme === "dark" ? "☀" : "☾";
+    toggle.setAttribute("aria-label", theme === "dark" ? "Açık temaya geç" : "Koyu temaya geç");
   }
 }
-loadRepos();
+applyTheme();
+toggle?.addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark";
+  applyTheme();
+  try { localStorage.setItem("rebour-theme", theme); } catch {}
+});
+const container = document.getElementById("repositories");
+const projectNames = {
+  "internet-programlama-sitesi": "İnternet Programlama Sitesi",
+  "InternProject1": "InternProject1"
+};
+function createProject(repo) {
+  const card = document.createElement("a");
+  card.className = "card project";
+  card.href = repo.html_url;
+  card.target = "_blank";
+  card.rel = "noopener";
+  const arrow = document.createElement("span");
+  arrow.className = "project-arrow"; arrow.textContent = "↗"; arrow.setAttribute("aria-hidden","true");
+  const kicker = document.createElement("div");
+  kicker.className = "project-kicker"; kicker.textContent = repo.language || "GITHUB";
+  const name = document.createElement("h3");
+  name.textContent = projectNames[repo.name] || repo.name;
+  const description = document.createElement("p");
+  description.textContent = repo.description || (repo.name === "internet-programlama-sitesi" ? "Bu sitenin kaynak kodu ve ders çalışması." : "Projenin kaynak kodlarını GitHub üzerinde inceleyebilirsin.");
+  card.append(arrow, kicker, name, description);
+  return card;
+}
+async function loadProjects() {
+  if (!container) return;
+  try {
+    const response = await fetch("https://api.github.com/users/Rebour37/repos?sort=updated&per_page=12");
+    if (!response.ok) throw new Error("GitHub erişilemiyor");
+    const repos = await response.json();
+    if (!Array.isArray(repos)) return;
+    const list = repos.filter(repo => !repo.fork && !repo.archived).slice(0, 6);
+    if (!list.length) return;
+    const fragment = document.createDocumentFragment();
+    list.forEach(repo => fragment.appendChild(createProject(repo)));
+    container.replaceChildren(fragment);
+  } catch { /* Bağlantı yoksa varsayılan proje kartları görünür kalır. */ }
+}
+loadProjects();

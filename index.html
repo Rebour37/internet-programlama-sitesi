@@ -1,47 +1,71 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Berat Satı Sakarya — Bilgisayar mühendisliği öğrencisi ve yazılım geliştirici adayı.">
-  <meta name="theme-color" content="#0d111b">
-  <title>Berat Satı Sakarya | Portfolyo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rebour, namıdiğer Berat Satı Sakarya. Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği öğrencisi.">
+  <meta name="theme-color" content="#160e28">
+  <title>Rebour | İnternet Programlama</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
-  <header class="header"><nav class="wrap nav" aria-label="Ana menü">
-    <a class="brand" href="#home"><span class="brand-mark">B.</span> BERAT<span class="accent">/</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç">☰</button>
-    <div id="menu" class="menu"><a href="#about">Hakkımda</a><a href="#skills">Teknolojiler</a><a href="#projects">Projeler</a><a class="nav-github" href="https://github.com/Rebour37" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-  </nav></header>
-  <main id="main">
-    <section class="wrap hero" id="home">
-      <div class="hero-copy"><div class="eyebrow"><span class="dot"></span> BİLGİSAYAR MÜHENDİSLİĞİ ÖĞRENCİSİ</div>
-        <h1>Merhaba, ben<br>Berat Satı<br><span class="accent">Sakarya.</span></h1>
-        <p class="hero-lead">Yazılım geliştiriyor, yeni teknolojiler öğreniyor ve fikirleri çalışan projelere dönüştürüyorum.</p>
-        <div class="actions"><a class="button primary" href="#projects">Projelerimi keşfet <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://github.com/Rebour37?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub profilim ↗</a></div>
+  <header class="site-header wrap">
+    <a class="brand" href="#anasayfa" aria-label="Rebour anasayfa"><span class="logo" aria-hidden="true">R<span>.</span></span> REBOUR</a>
+    <p class="course"><span></span> Bu site İnternet Programlama dersi için yapılmıştır.</p>
+    <nav aria-label="Ana menü">
+      <a href="#hakkimda">Hakkımda</a><a href="#projeler">Projeler</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Açık temaya geç" title="Temayı değiştir">☀</button>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" id="anasayfa">
+      <div class="intro">
+        <p class="eyebrow"><span class="status-dot"></span> BİLGİSAYAR MÜHENDİSLİĞİ ÖĞRENCİSİ</p>
+        <h1>Merhaba, ben<br><span>Rebour<span class="period">.</span></span></h1>
+        <p class="lead">Ben Rebour, namıdiğer <strong>Berat Satı Sakarya.</strong> Bilecik Şeyh Edebali Üniversitesi'nde Bilgisayar Mühendisliği okuyorum. Rebour, dijital dünyada kullandığım mahlasım.</p>
+        <div class="actions">
+          <a class="primary" href="#hakkimda">Beni tanı <span aria-hidden="true">↓</span></a>
+          <a class="secondary" href="https://github.com/Rebour37" target="_blank" rel="noopener">GitHub profilim <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <div class="terminal" aria-label="Geliştirici profili"><div class="terminal-top"><span class="lights"><i></i><i></i><i></i></span><span>berat.profile.js</span></div><pre><code><span class="muted">// Hello, world!</span>
-<span class="purple">const</span> developer = {
-  name: <span class="green">"Berat Satı Sakarya"</span>,
-  github: <span class="green">"Rebour37"</span>,
-  focus: [
-    <span class="green">"Backend Development"</span>,
-    <span class="green">"Web Development"</span>,
-    <span class="green">"Software Engineering"</span>
-  ],
-  learning: <span class="purple">true</span>
-};
-
-<span class="muted">&gt; building something new_</span></code></pre></div>
+      <div class="symbol" aria-hidden="true">
+        <div class="symbol-grid"></div><div class="halo halo-a"></div><div class="halo halo-b"></div><div class="halo halo-c"></div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✦</span><span class="spark spark-three">+</span>
+        <div class="mark">R<span>.</span></div>
+        <div class="symbol-caption"><span>R / 01</span><span>REBOUR<br>DIGITAL ALIAS</span></div>
+      </div>
     </section>
-    <section class="section wrap" id="about"><div class="section-index">01 / HAKKIMDA</div><h2>Kimim?</h2><div class="about-grid"><p>Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği bölümünde okuyorum. Özellikle backend geliştirme, web uygulamaları ve yazılım mimarileri ile ilgileniyorum. Öğrendiklerimi gerçek projelerde uygulayarak kendimi geliştirmeyi hedefliyorum.</p><div class="info-card"><span>EĞİTİM</span><strong>Bilgisayar Mühendisliği</strong><p>Bilecik Şeyh Edebali Üniversitesi</p></div></div></section>
-    <section class="section wrap" id="skills"><div class="section-index">02 / TEKNOLOJİLER</div><h2>Kullandığım teknolojiler</h2><div class="skills"><span>Java</span><span>Spring Boot</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Node.js</span><span>PostgreSQL</span><span>Python</span><span>C</span><span>Git &amp; GitHub</span></div></section>
-    <section class="section wrap" id="projects"><div class="section-index">03 / PROJELER</div><div class="section-head"><div><h2>GitHub projelerim</h2><p class="muted">Herkese açık depolarımdan son güncellenen projeler.</p></div><a class="text-link" href="https://github.com/Rebour37?tab=repositories" target="_blank" rel="noopener noreferrer">Tüm depolar ↗</a></div><div id="repositories" class="repo-grid" aria-live="polite"><p class="muted">GitHub projeleri yükleniyor…</p></div><noscript><p><a href="https://github.com/Rebour37?tab=repositories">Projeleri GitHub'da görüntüle.</a></p></noscript></section>
-    <section class="section wrap contact"><div class="section-index">04 / BAĞLANTI</div><h2>Birlikte bir şeyler geliştirelim.</h2><p>Projelerimi incelemek ve çalışmalarımı takip etmek için GitHub profilime göz atabilirsin.</p><a class="button primary" href="https://github.com/Rebour37" target="_blank" rel="noopener noreferrer">GitHub'da beni bul ↗</a></section>
+    <div class="ticker"><span>REBOUR</span><b>✷</b><span>ÖĞREN · ÜRET · GELİŞTİR</span><b>✷</b><span>JAVA &amp; WEB</span><b>✷</b><span>2026</span></div>
+
+    <section class="sections" id="hakkimda" aria-labelledby="about-title">
+      <div class="section-title"><span class="section-no">01 / HAKKIMDA</span><h2 id="about-title">Biraz benden.</h2></div>
+      <div class="about-grid">
+        <article class="card about-card"><span class="tag">MERAK / YAZILIM / TASARIM</span><h3>Fikirden çalışan koda.</h3><p>Yazılım geliştirmeyi, yeni teknolojiler öğrenmeyi ve öğrendiklerimi kendi projelerimde denemeyi seviyorum. Özellikle backend, web uygulamaları ve yazılım mimarileri ilgimi çekiyor.</p></article>
+        <article class="card school-card"><span class="tag">EĞİTİM</span><div class="school-icon" aria-hidden="true">↗</div><h3>Bilgisayar Mühendisliği</h3><p>Bilecik Şeyh Edebali Üniversitesi</p><span class="small-label">ÖĞRENMEYE DEVAM EDİYORUM</span></article>
+      </div>
+    </section>
+
+    <section class="sections" id="teknolojiler" aria-labelledby="skills-title">
+      <div class="section-title"><span class="section-no">02 / TEKNOLOJİLER</span><h2 id="skills-title">Araç kutum.</h2></div>
+      <div class="skills" aria-label="Kullandığım teknolojiler">
+        <span>Java</span><span>Spring Boot</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Node.js</span><span>PostgreSQL</span><span>Python</span><span>C</span><span>Git &amp; GitHub</span>
+      </div>
+    </section>
+
+    <section class="sections" id="projeler" aria-labelledby="projects-title">
+      <div class="section-title project-heading"><div><span class="section-no">03 / PROJELER</span><h2 id="projects-title">Üzerinde çalıştıklarım.</h2></div><a class="text-link" href="https://github.com/Rebour37?tab=repositories" target="_blank" rel="noopener">Tüm depolar ↗</a></div>
+      <p class="section-note">GitHub'daki herkese açık projelerim.</p>
+      <div id="repositories" class="projects">
+        <a class="card project" href="https://github.com/Rebour37/internet-programlama-sitesi" target="_blank" rel="noopener"><span class="project-arrow">↗</span><div class="project-kicker">HTML · CSS · JS</div><h3>İnternet Programlama Sitesi</h3><p>Bu sitenin kaynak kodu ve ders çalışması.</p></a>
+        <a class="card project" href="https://github.com/Rebour37/InternProject1" target="_blank" rel="noopener"><span class="project-arrow">↗</span><div class="project-kicker">JAVA</div><h3>InternProject1</h3><p>GitHub üzerindeki yazılım projem.</p></a>
+      </div>
+    </section>
+    <footer class="footer">
+      <div><a href="#anasayfa" class="brand"><span class="logo">R<span>.</span></span> REBOUR</a><p>© 2026 Berat Satı Sakarya · HTML, CSS ve JavaScript</p></div>
+      <div class="footer-links"><a href="https://github.com/Rebour37" target="_blank" rel="noopener">GitHub ↗</a><a href="#anasayfa">Yukarı ↑</a></div>
+    </footer>
   </main>
-  <footer class="wrap footer"><span>© <span id="year">2026</span> Berat Satı Sakarya</span><span>HTML · CSS · JavaScript ile geliştirildi.</span><a href="#home">Yukarı ↑</a></footer>
 </body>
 </html>
